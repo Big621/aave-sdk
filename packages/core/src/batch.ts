@@ -103,15 +103,13 @@ export class BatchQueryBuilder {
             name: { kind: Kind.NAME, value: renamed },
           };
         },
-        Field(node) {
-          return {
-            ...node,
-            alias: { kind: Kind.NAME, value: alias },
-          };
-        },
       });
 
-      selections.push(...(rewritten.selections as FieldNode[]));
+      const aliasedSelections = (rewritten.selections as FieldNode[]).map(
+        (field) => ({ ...field, alias: { kind: Kind.NAME, value: alias } }),
+      );
+
+      selections.push(...aliasedSelections);
     }
 
     const mergedOperation: OperationDefinitionNode = {
