@@ -16,7 +16,7 @@ export function bigDecimal(value: string | number): BigDecimal {
  */
 export type BigIntString = Tagged<string, 'BigIntString'>;
 export function bigIntString(value: string): BigIntString {
-  invariant(!/^-?\d+$/.test(value), `Invalid BigIntString: ${value}`);
+  invariant(/^-?\d+$/.test(value), `Invalid BigIntString: ${value}`);
   return value as BigIntString;
 }
 
